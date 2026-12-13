@@ -8,6 +8,7 @@
 <style>html,body{margin:0;padding:0;background:transparent;overflow:hidden;text-align:center}</style>
 </head>
 <body>
+<div id="axion-status" style="font:11px sans-serif;color:#9a8fc0;padding:4px;line-height:1.3"></div>
 <script>
 (function(ekethz){
 var d = document,
@@ -19,6 +20,30 @@ s.async = true;
 s.referrerPolicy = 'no-referrer-when-downgrade';
 l.parentNode.insertBefore(s, l);
 })({})
+</script>
+<script>
+// Temporary diagnostics: shows a short note only if no ad appears (add ?debug=1 to always show).
+(function(){
+  var st=document.getElementById('axion-status');
+  var debug=location.search.indexOf('debug=1')>-1;
+  var ua=navigator.userAgent||'';
+  var kind=/; wv\)/.test(ua)||/Version\/[\d.]+ Chrome/.test(ua)?'app-webview':'browser';
+  var baseline=document.body.children.length;
+  var state='waiting';
+  function show(t){st.textContent=t+' ['+kind+']';}
+  setTimeout(function(){
+    var sc=document.querySelector('script[src*="untimely-hello"]');
+    if(!sc){state='ad script was not added';return;}
+    sc.addEventListener('load',function(){state='ad script loaded';});
+    sc.addEventListener('error',function(){state='ad script blocked';show('Ad script blocked');});
+  },300);
+  setTimeout(function(){
+    var added=document.body.children.length-baseline;
+    var hasAd=document.querySelector('iframe,img,ins,a[href]:not([id])');
+    if(debug){show(state+'; elements added: '+added+'; UA: '+ua);}
+    else if(!hasAd&&added<=1){show('No ad returned ('+state+')');}
+  },8000);
+})();
 </script>
 </body>
 </html>
