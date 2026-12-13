@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AXION – Discord Rich Presence for Android</title>
+<meta name="description" content="AXION shows what you are doing on your phone as a Discord Rich Presence: apps you use, music you play, games, and custom activities.">
+<link rel="icon" href="assets/favicon.png">
+<style>
+  :root{--bg:#09090F;--card:#15121F;--line:#302052;--purple:#8B5CF6;--light:#A78BFA;--text:#F4F0FF;--muted:#CFC6E8}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6}
+  a{color:var(--light)}
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+  header{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.08em;font-size:1.1rem;color:var(--text);text-decoration:none}
+  .brand img{width:38px;height:38px}
+  nav a{margin-left:18px;text-decoration:none;font-size:.95rem}
+  .hero{text-align:center;padding:48px 0 36px}
+  .hero img{width:150px;max-width:50%;height:auto}
+  h1{font-size:clamp(2rem,6vw,3.2rem);margin:18px 0 10px;line-height:1.15}
+  .hero p{color:var(--muted);max-width:620px;margin:0 auto 26px;font-size:1.05rem}
+  .btn{display:inline-block;background:var(--purple);color:#fff;text-decoration:none;font-weight:700;padding:14px 28px;border-radius:999px;margin:6px}
+  .btn.alt{background:transparent;border:1px solid var(--line);color:var(--light)}
+  section{padding:34px 0}
+  h2{font-size:1.5rem;margin-bottom:16px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px}
+  .card h3{color:var(--light);font-size:1rem;margin-bottom:6px}
+  .card p{color:var(--muted);font-size:.95rem}
+  ol{margin-left:22px;color:var(--muted)} ol li{margin:8px 0}
+  details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin:10px 0}
+  summary{cursor:pointer;font-weight:600}
+  details p{color:var(--muted);margin-top:8px}
+  footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:.9rem;text-align:center}
+  footer a{margin:0 8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="./"><img src="assets/logo.png" alt="AXION logo">AXION</a>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#install">Install</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <img src="assets/logo.png" alt="AXION hexagon logo">
+    <h1>Show what you’re doing<br>on Discord</h1>
+    <p>AXION is a free Android app that turns the apps you use, the music you play and your own custom activities into a Discord Rich Presence.</p>
+    <a class="btn" href="https://github.com/shadowbenx/Axion/releases/latest">Download for Android</a>
+    <a class="btn alt" href="https://discord.gg/vUPc7zzpV5">Join our Discord</a>
+  </div>
+
+  <section id="features">
+    <h2>Features</h2>
+    <div class="grid">
+      <div class="card"><h3>App Detection</h3><p>Automatically shows the app or game you’re using right now.</p></div>
+      <div class="card"><h3>Media RPC</h3><p>Shares the song or video that is playing on your phone.</p></div>
+      <div class="card"><h3>Custom RPC</h3><p>Build your own activity with a title, details, images and buttons.</p></div>
+      <div class="card"><h3>Console RPC</h3><p>Show the console game you’re playing on PlayStation, Xbox and more.</p></div>
+      <div class="card"><h3>Dark purple design</h3><p>A clean black and purple interface made to be easy on the eyes.</p></div>
+      <div class="card"><h3>Weekly Recap &amp; widgets</h3><p>Coming in the next update: a weekly screen-time recap you can share, plus home-screen widgets.</p></div>
+    </div>
+  </section>
+
+  <section id="install">
+    <h2>How to install</h2>
+    <ol>
+      <li>Tap <strong>Download for Android</strong> and download the latest <code>.apk</code> file.</li>
+      <li>Open the file. If Android asks, allow installs from your browser or file manager.</li>
+      <li>Open AXION, follow the setup and grant <em>Usage access</em> and <em>Notification access</em> when asked.</li>
+      <li>Sign in to Discord inside the app and switch on the mode you want.</li>
+    </ol>
+  </section>
+
+  <section id="faq">
+    <h2>FAQ</h2>
+    <details><summary>Is AXION free?</summary><p>Yes. AXION is free and open source. It may show ads to help cover costs.</p></details>
+    <details><summary>Does AXION collect my data?</summary><p>No account data is sent to us. Your Discord login stays on your phone. See the <a href="privacy.html">privacy policy</a> for details, including how third-party ad networks work.</p></details>
+    <details><summary>Where is the source code?</summary><p>On <a href="https://github.com/shadowbenx/Axion">GitHub</a>. AXION is based on the open source project <a href="https://github.com/dead8309/Kizzy">Kizzy</a> and is released under the same licence.</p></details>
+    <details><summary>Need help?</summary><p>Join the <a href="https://discord.gg/vUPc7zzpV5">Discord server</a> and ask there.</p></details>
+  </section>
+
+  <footer>
+    <a href="https://github.com/shadowbenx/Axion">GitHub</a>
+    <a href="https://discord.gg/vUPc7zzpV5">Discord</a>
+    <a href="https://www.youtube.com/channel/UCh-zsCv66gwHCIbMKLMJmaw">YouTube</a>
+    <a href="privacy.html">Privacy</a>
+    <p style="margin-top:12px">AXION is not affiliated with Discord Inc.</p>
+  </footer>
+</div>
+</body>
+</html>
